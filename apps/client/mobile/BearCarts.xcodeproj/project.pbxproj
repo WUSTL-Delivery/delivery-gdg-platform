@@ -1,0 +1,551 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXContainerItemProxy section */
+		79C3A938896F83FFC2FE7BEB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 428EA4CF58EC1AD6AB8D1286 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DE1AF7AE080AD1B6C2982479;
+			remoteInfo = BearCarts;
+		};
+		B38B81A3F0671F02F436FF0F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 428EA4CF58EC1AD6AB8D1286 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DE1AF7AE080AD1B6C2982479;
+			remoteInfo = BearCarts;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		534A6D2F7804C705E9A24880 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		71C7D926149DFFE03F5F2CA1 /* BearCarts.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = BearCarts.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BADE31043E113F272AD1A6D8 /* BearCartsUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = BearCartsUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F79A12063B8160A2AED80F67 /* BearCartsTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = BearCartsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		B4C57F1EFC641F41EC8B929D /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = DE1AF7AE080AD1B6C2982479 /* BearCarts */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		603964BFD506D9C244556772 /* BearCartsUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = BearCartsUITests;
+			sourceTree = "<group>";
+		};
+		87FBA015742146B4F24CF724 /* BearCarts */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				B4C57F1EFC641F41EC8B929D /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
+			);
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = BearCarts;
+			sourceTree = "<group>";
+		};
+		E06E201604534B0B404AC0D6 /* BearCartsTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = BearCartsTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXGroup section */
+		507AE579451BBD795E140BC3 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				71C7D926149DFFE03F5F2CA1 /* BearCarts.app */,
+				F79A12063B8160A2AED80F67 /* BearCartsTests.xctest */,
+				BADE31043E113F272AD1A6D8 /* BearCartsUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		BB5F40455C58DAB7B538190E = {
+			isa = PBXGroup;
+			children = (
+				87FBA015742146B4F24CF724 /* BearCarts */,
+				E06E201604534B0B404AC0D6 /* BearCartsTests */,
+				603964BFD506D9C244556772 /* BearCartsUITests */,
+				D90F09E33CECFF14CC2C1224 /* Config */,
+				507AE579451BBD795E140BC3 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D90F09E33CECFF14CC2C1224 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				534A6D2F7804C705E9A24880 /* Base.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3E8CE98D6397DA3F0A24D287 /* BearCartsUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B083E88D9CAE18052EDF3DF6 /* Build configuration list for PBXNativeTarget "BearCartsUITests" */;
+			buildPhases = (
+				EBCA07267CD36A49AA6CE28D /* Sources */,
+				3DACA3632D6DD2BB78BA546A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7B17114FF1828C10CE25B247 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				603964BFD506D9C244556772 /* BearCartsUITests */,
+			);
+			name = BearCartsUITests;
+			packageProductDependencies = (
+			);
+			productName = BearCartsUITests;
+			productReference = BADE31043E113F272AD1A6D8 /* BearCartsUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		B53B519448E0C78956360717 /* BearCartsTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E27DE0D456950AFC97880007 /* Build configuration list for PBXNativeTarget "BearCartsTests" */;
+			buildPhases = (
+				92F75A971CB3F538ADC8EA20 /* Sources */,
+				D6B471A875A5843A8A2721B9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6649E32CA9B310F60F0DBD2D /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				E06E201604534B0B404AC0D6 /* BearCartsTests */,
+			);
+			name = BearCartsTests;
+			packageProductDependencies = (
+			);
+			productName = BearCartsTests;
+			productReference = F79A12063B8160A2AED80F67 /* BearCartsTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		DE1AF7AE080AD1B6C2982479 /* BearCarts */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7EEAECAF27D12E238A37802A /* Build configuration list for PBXNativeTarget "BearCarts" */;
+			buildPhases = (
+				7325ED8A5F35E43B596E53E5 /* Sources */,
+				3C5069C90125487A7DA0D7AB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				87FBA015742146B4F24CF724 /* BearCarts */,
+			);
+			name = BearCarts;
+			packageProductDependencies = (
+			);
+			productName = BearCarts;
+			productReference = 71C7D926149DFFE03F5F2CA1 /* BearCarts.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		428EA4CF58EC1AD6AB8D1286 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					3E8CE98D6397DA3F0A24D287 = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = DE1AF7AE080AD1B6C2982479;
+					};
+					B53B519448E0C78956360717 = {
+						ProvisioningStyle = Automatic;
+					};
+					DE1AF7AE080AD1B6C2982479 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 0A0B3715260DC0DEA0C16643 /* Build configuration list for PBXProject "BearCarts" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = BB5F40455C58DAB7B538190E;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 507AE579451BBD795E140BC3 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				DE1AF7AE080AD1B6C2982479 /* BearCarts */,
+				B53B519448E0C78956360717 /* BearCartsTests */,
+				3E8CE98D6397DA3F0A24D287 /* BearCartsUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		3C5069C90125487A7DA0D7AB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3DACA3632D6DD2BB78BA546A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D6B471A875A5843A8A2721B9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7325ED8A5F35E43B596E53E5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		92F75A971CB3F538ADC8EA20 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EBCA07267CD36A49AA6CE28D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		6649E32CA9B310F60F0DBD2D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DE1AF7AE080AD1B6C2982479 /* BearCarts */;
+			targetProxy = B38B81A3F0671F02F436FF0F /* PBXContainerItemProxy */;
+		};
+		7B17114FF1828C10CE25B247 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DE1AF7AE080AD1B6C2982479 /* BearCarts */;
+			targetProxy = 79C3A938896F83FFC2FE7BEB /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0551086636C0099AAD5EEAF8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "edu.wustl.bearcarts$(BUNDLE_ID_SUFFIX).uitests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = BearCarts;
+			};
+			name = Debug;
+		};
+		16ACB672B433DD8B928E7881 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "edu.wustl.bearcarts$(BUNDLE_ID_SUFFIX).tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BearCarts.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BearCarts";
+			};
+			name = Release;
+		};
+		4CDD66274546D697E35CF7E9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 534A6D2F7804C705E9A24880 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		5A7828C0A6FF2F55B29ED928 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = BearCarts/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "edu.wustl.bearcarts$(BUNDLE_ID_SUFFIX)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		A87C0771F19E916267BB5F16 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "edu.wustl.bearcarts$(BUNDLE_ID_SUFFIX).tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BearCarts.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BearCarts";
+			};
+			name = Debug;
+		};
+		D9C6FEEE7B1D6F50AEAA5E77 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = BearCarts/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "edu.wustl.bearcarts$(BUNDLE_ID_SUFFIX)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		E88BA28BFF2D823C0E364A11 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "edu.wustl.bearcarts$(BUNDLE_ID_SUFFIX).uitests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = BearCarts;
+			};
+			name = Release;
+		};
+		F06E8DA372DEC3C3354956D3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 534A6D2F7804C705E9A24880 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0A0B3715260DC0DEA0C16643 /* Build configuration list for PBXProject "BearCarts" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4CDD66274546D697E35CF7E9 /* Debug */,
+				F06E8DA372DEC3C3354956D3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7EEAECAF27D12E238A37802A /* Build configuration list for PBXNativeTarget "BearCarts" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D9C6FEEE7B1D6F50AEAA5E77 /* Debug */,
+				5A7828C0A6FF2F55B29ED928 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B083E88D9CAE18052EDF3DF6 /* Build configuration list for PBXNativeTarget "BearCartsUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0551086636C0099AAD5EEAF8 /* Debug */,
+				E88BA28BFF2D823C0E364A11 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E27DE0D456950AFC97880007 /* Build configuration list for PBXNativeTarget "BearCartsTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A87C0771F19E916267BB5F16 /* Debug */,
+				16ACB672B433DD8B928E7881 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 428EA4CF58EC1AD6AB8D1286 /* Project object */;
+}
