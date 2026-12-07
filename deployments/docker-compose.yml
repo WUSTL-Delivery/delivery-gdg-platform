@@ -166,6 +166,9 @@ services:
       NEXT_PUBLIC_SUPABASE_URL: ${SUPABASE_URL}
       SUPABASE_SECRET_KEY: ${SUPABASE_SECRET_KEY:?set SUPABASE_SECRET_KEY in deployments/.env}
       JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in deployments/.env}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:?set GOOGLE_CLIENT_ID in deployments/.env}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:?set GOOGLE_CLIENT_SECRET in deployments/.env}
+      GOOGLE_REDIRECT_URI: ${GOOGLE_REDIRECT_URI:-}
       GRPC_SERVER_URL: authoritative:50051
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/"]
