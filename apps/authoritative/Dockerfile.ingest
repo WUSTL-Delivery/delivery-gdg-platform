@@ -1,0 +1,35 @@
+# syntax=docker/dockerfile:1.7
+#
+# Edge weight ingestion service (cmd/ingest): HTTP API on :8095 that writes
+# normalized edge weights to Supabase for the routing service.
+#
+# Same module as the authoritative server, but this binary doesn't import the
+# Kafka client, so it builds without cgo.
+FROM golang:1.26-bookworm AS builder
+WORKDIR /src
+
+COPY go.mod go.sum ./
+RUN --mount=type=cache,target=/go/pkg/mod go mod download
+
+COPY . .
+RUN --mount=type=cache,target=/go/pkg/mod \
+    --mount=type=cache,target=/root/.cache/go-build \
+    CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" \
+      -o /out/ingest ./cmd/ingest
+
+FROM debian:bookworm-slim
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates tini \
+ && rm -rf /var/lib/apt/lists/* \
+ && useradd -r -u 10001 app
+WORKDIR /app
+COPY --from=builder /out/ingest /app/ingest
+# The service resolves edges and location names against the same graph file
+# the routing service loads; the graph's version must match theirs.
+COPY --from=builder /src/internal/routing/data/campus_graph.npz /app/campus_graph.npz
+ENV CAMPUS_GRAPH_PATH=/app/campus_graph.npz
+USER app
+
+EXPOSE 8095
+ENTRYPOINT ["/usr/bin/tini", "--"]
+CMD ["/app/ingest"]

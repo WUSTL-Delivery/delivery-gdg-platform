@@ -17,9 +17,15 @@ cp deployments/.env.example deployments/.env   # fill in Supabase + JWT values
 | command        | 8081/udp  | UDP relay                                          |
 | kafka          | 9092      | host listener for `go run` apps (`localhost:9092`) |
 | kafka-ui       | 8085      | http://localhost:8085                              |
+| ingest         | 8095      | edge weight ingestion API; only with `--profile ingest` |
 
 Inside the compose network apps use `KAFKA_BROKERS=kafka:9093` and
 `GRPC_SERVER_URL=authoritative:50051`.
+
+The edge weight ingestion service is off by default: set `INGEST_API_TOKEN` in
+`.env`, apply `supabase/migrations/`, then
+`docker compose --profile ingest up --build ingest`. See
+[docs/EDGE_WEIGHTS.md](../docs/EDGE_WEIGHTS.md).
 
 Just the broker, running the Go apps natively:
 
