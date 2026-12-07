@@ -1,0 +1,98 @@
+# Generates BearCarts.xcodeproj, which is committed, so you only need XcodeGen to change project settings:
+# edit this file, then run `xcodegen` in this folder.
+# Source folders are synced folders: Xcode picks up files added, removed or renamed in them without regenerating.
+name: BearCarts
+options:
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+
+# Your signing team and bundle ID suffix live in Config/Local.xcconfig (not committed). See Config/Local.xcconfig.example.
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    CODE_SIGN_STYLE: Automatic
+
+targets:
+  BearCarts:
+    type: application
+    platform: iOS
+    sources:
+      - path: BearCarts
+        type: syncedFolder
+    info:
+      path: BearCarts/Info.plist
+      properties:
+        CFBundleDisplayName: BearCarts
+        CFBundleShortVersionString: "0.3.0"
+        CFBundleVersion: "1"
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        NSLocationWhenInUseUsageDescription: BearCarts shows where you are on the campus map so you can pick the nearest drop-off.
+    settings:
+      base:
+        # BUNDLE_ID_SUFFIX comes from Config/Base.xcconfig, or your Config/Local.xcconfig.
+        PRODUCT_BUNDLE_IDENTIFIER: edu.wustl.bearcarts$(BUNDLE_ID_SUFFIX)
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        # Colour sets become Color.brandRed, Color.ink, …
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+        ENABLE_PREVIEWS: YES
+
+  BearCartsTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: BearCartsTests
+        type: syncedFolder
+    dependencies:
+      - target: BearCarts
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: edu.wustl.bearcarts$(BUNDLE_ID_SUFFIX).tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/BearCarts.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BearCarts
+        BUNDLE_LOADER: $(TEST_HOST)
+
+  BearCartsUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: BearCartsUITests
+        type: syncedFolder
+    dependencies:
+      - target: BearCarts
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: edu.wustl.bearcarts$(BUNDLE_ID_SUFFIX).uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: BearCarts
+
+schemes:
+  BearCarts:
+    build:
+      targets:
+        BearCarts: all
+        BearCartsTests: [test]
+        BearCartsUITests: [test]
+    run:
+      config: Debug
+      # Simulated delivery speed. 10 = ten times real life, 1 = real time.
+      commandLineArguments:
+        "-sim 10": true
+    test:
+      config: Debug
+      targets:
+        - BearCartsTests
+        - BearCartsUITests

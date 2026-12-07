@@ -28,7 +28,7 @@ Details, protocols and data model: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 | `apps/authoritative` | Go | gRPC order service, order-to-robot matcher, legacy robot WebSocket hub | [README](apps/authoritative/README.md) |
 | `apps/command` | Go | TCP/UDP relay for real-time messages between robots and clients | [README](apps/command/README.md) |
 | `apps/fleet-bridge` | Node / TS | Forwards fleet-server events to Kafka topics | [README](apps/fleet-bridge/README.md) |
-| `apps/client/mobile` | — | Not started | [README](apps/client/mobile/README.md) |
+| `apps/client/mobile` | Swift / SwiftUI | iPhone app (iOS 26+): campus map, ordering, live cart tracking. Runs on a mock cart service and placeholder sign-in for now | [README](apps/client/mobile/README.md) |
 | `fleet-server` | external image | Robot connectivity + operator console, from [fleet-platform](https://github.com/WUSTL-Delivery/robo-fleet-platform) | [deployments](deployments/README.md#fleet-platform) |
 
 ## Running locally

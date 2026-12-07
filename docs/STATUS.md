@@ -38,7 +38,7 @@ this before assuming a feature works. Each gap below is also a good first task.
 | Order APIs unauthenticated | `/api/orders`, `/api/orders/[id]` and `/order/[id]` skip auth; signed-out orders use `userId = "guest-user"`. | `apps/client/web/app/api/orders/` | DSC-9 |
 | Mock menu | Every vendor shows the same 3 items. | `app/dashboard/[vendor]/page.tsx` | |
 | Command server dispatch | Relays TCP/UDP messages but has no dispatch logic. | `apps/command/` | |
-| Mobile app | Not started. | `apps/client/mobile/` | |
+| Mobile app | iPhone app runs end to end on a mock cart service and placeholder Google sign-in. Not connected to authoritative, the fleet platform or web accounts yet. | `apps/client/mobile/` | |
 
 ## Out of scope (by design)
 
