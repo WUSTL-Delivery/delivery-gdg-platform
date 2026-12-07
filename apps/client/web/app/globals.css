@@ -10,6 +10,16 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Bear Carts brand green */
+  --color-brand-50: #f0f7f2;
+  --color-brand-100: #dbeee1;
+  --color-brand-300: #8fd1a8;
+  --color-brand-500: #2f8f5b;
+  --color-brand-600: #1f7a4c;
+  --color-brand-700: #186340;
+  --color-brand-800: #134f34;
+  --color-brand-900: #0f3d29;
 }
 
 /* @media (prefers-color-scheme: dark) {
@@ -22,5 +32,87 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Motion tokens: built-in CSS easings are too weak for UI */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Pressable: instant feedback on press, color eases on hover */
+.press {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+/* Hero entrance: seen once per visit, so it can carry a little delight */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(4px);
+  }
+}
+.hero-in {
+  animation: hero-in 700ms var(--ease-out) both;
+}
+
+/* FAQ answer fades in when its <details> opens */
+@keyframes faq-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+details[open] > .faq-answer {
+  animation: faq-in 220ms var(--ease-out);
+}
+
+/* Login button label swap: blur bridges the two text states */
+@keyframes label-swap {
+  from {
+    opacity: 0.4;
+    filter: blur(2px);
+  }
+}
+.login-label.is-pending {
+  animation: label-swap 200ms var(--ease-out);
+}
+
+/* Reduced motion: keep the fades, drop the movement */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-in,
+  details[open] > .faq-answer {
+    animation-name: fade-in;
+  }
+  .press:active {
+    transform: none;
+  }
+}
+
+/* Visible focus for keyboard users only */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 3px;
 }
