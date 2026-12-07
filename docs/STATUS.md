@@ -20,6 +20,7 @@ this before assuming a feature works. Each gap below is also a good first task.
 | fleet-server: robot presence, help requests, operator teleop | external image, see [deployments/README.md](../deployments/README.md#fleet-platform) |
 | fleet-bridge: fleet events → Kafka | `apps/fleet-bridge/` |
 | Local stack + production deploy to GCE | `scripts/rebuild.sh`, `.github/workflows/deploy.yml` |
+| Edge weight ingestion: JSON/CSV API → Supabase, with unit and Docker integration tests | `apps/authoritative/cmd/ingest`, [EDGE_WEIGHTS.md](EDGE_WEIGHTS.md) |
 
 ## Broken or not wired up
 
@@ -31,7 +32,9 @@ this before assuming a feature works. Each gap below is also a good first task.
 | Hub stops on unknown robot | `Hub.Run` does `return` (not `continue`) when a matched robot has no client, which ends the loop. | `internal/wsockets/wsocket.go` (~line 92) | |
 | Order status never changes | `db.UpdateOrderStatus` / `db.AssignOrderToRobot` exist but nothing calls them. | `apps/authoritative/pkg/db.go` | |
 | Kafka events not consumed | fleet-bridge publishes `robot-update`, `robot-telemetry`, `robot-ops`, but `NewRobotSubscriber` is never called and `RobotAssigned` returns "still workin on". | `internal/events/` | DSC-15 |
-| Dispatch / routing | Stub files only. A* pathing and the campus graph are in progress separately. | `internal/dispatch/`, `internal/routing/` | DSC-32, 33, 37, 28 |
+| Dispatch / routing | A* and the campus graph exist, but nothing runs routing yet. When something does, it should start an `edgeweights.Syncer` (see [EDGE_WEIGHTS.md](EDGE_WEIGHTS.md#routing-side)). | `internal/dispatch/`, `internal/routing/` | DSC-32, 33, 37, 28 |
+| Graph weights aren't seconds | `campus_graph.npz` ships every weight as 1; ingested weights are seconds. Set `LiveOptions.BaseSecondsPerPixel` once the robot's speed and the map scale are known. | `internal/routing/data/` | |
+| Ingest not deployed | Runs only with `--profile ingest`. Production needs the migration applied, an `INGEST_API_TOKEN` secret and a Caddy route. | `deployments/` | |
 | Robot state manager + `RobotService` gRPC | Implemented but never started from `main`. | `internal/state/`, `internal/grpc/server.go` | |
 | Delivery confirmation | Nothing sets `delivered`, and there's no pickup step (PIN, QR or button). | none | |
 | Cancel order | `DeleteOrder` is in the proto but not implemented, and there's no UI. | `proto/order_service.proto` | |

@@ -27,6 +27,13 @@ services:
   fleet-server:
     ports: !reset []
 
+  # Only runs with --profile ingest. Bound to the VM's loopback, not its public
+  # interface; until it gets a Caddy route, reach it through an SSH tunnel:
+  #   gcloud compute ssh <vm> -- -L 8095:127.0.0.1:8095
+  ingest:
+    ports: !override
+      - "127.0.0.1:8095:8095"
+
   caddy:
     image: caddy:2
     container_name: caddy

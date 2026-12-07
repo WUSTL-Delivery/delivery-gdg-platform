@@ -153,7 +153,7 @@ func (q *astarHeap) pop() astarItem {
 		if l >= n {
 			break
 		}
-		m := 1
+		m := l
 		if r := l + 1; r < n && h[r].less(h[l]) {
 			m = r
 		}

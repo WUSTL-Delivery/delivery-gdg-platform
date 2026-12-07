@@ -27,7 +27,8 @@ In words:
 3. Authoritative saves the order and queues it in the **matcher**, which pairs the oldest
    order with the next idle robot once a second.
 4. *(Planned)* Dispatch computes a route (A* over a campus graph, Linear DSC-32/33/37) and
-   sends it to the robot. The robot does its own local navigation onboard
+   sends it to the robot. Edge travel times come from the edge weight ingestion
+   service ([EDGE_WEIGHTS.md](EDGE_WEIGHTS.md)). The robot does its own local navigation onboard
    ([delivery-robo](https://github.com/WUSTL-Delivery/delivery-robo)).
 5. The customer's tracking page polls `GET /api/orders/[id]` every 5 s.
 6. If a robot gets stuck it raises a help request on **fleet-server**, and an operator takes
@@ -41,6 +42,7 @@ In words:
 |---------|------|--------------------|------|
 | web | `apps/client/web` | 3000 | Next.js customer site and the `/api/*` routes. The only thing the browser talks to. |
 | authoritative | `apps/authoritative` | 50051 (gRPC), 8080 (WS) | Order service, order-to-robot matcher, legacy robot WebSocket hub. |
+| ingest | `apps/authoritative/cmd/ingest` | 8095 (compose profile `ingest`) | Edge weight ingestion: turns travel-time reports into per-edge weights in Supabase for routing. See [EDGE_WEIGHTS.md](EDGE_WEIGHTS.md). |
 | command | `apps/command` | 8082/tcp, 8081/udp | Generic TCP/UDP relay for real-time messages. No dispatch logic yet. |
 | fleet-server | external image `ghcr.io/wustl-delivery/fleet-server` | 8090 | Robot connectivity, presence, telemetry and the operator intervention queue and console. From [fleet-platform](https://github.com/WUSTL-Delivery/robo-fleet-platform). |
 | fleet-bridge | `apps/fleet-bridge` | none (client only) | Subscribes to fleet-server and republishes events to Kafka. One direction only. |
@@ -57,6 +59,8 @@ Full port table and production setup: [deployments/README.md](../deployments/REA
 | web → authoritative | gRPC | `apps/authoritative/proto/order_service.proto` (`OrderHandler`); client in `apps/client/web/lib/grpc-client.ts` |
 | web → Supabase | supabase-js with the secret key, server-side only | `apps/client/web/components/supabase.ts` |
 | authoritative → Supabase | supabase-go | `apps/authoritative/pkg/db.go` |
+| ingest → Supabase | PostgREST RPC `ingest_edge_weights` | `internal/edgeweights/client.go`, `supabase/migrations/` |
+| Supabase → routing | poll `edge_weights` by revision | `internal/edgeweights/sync.go` |
 | Robot ↔ authoritative | WebSocket `/ws` on :8080 | Robot sends `{type:"update", payload:{robot_id, status}}`; hub replies `{robot_id, order_id}` on a match. `internal/wsockets/` |
 | Robot ↔ fleet-server | WebSocket `/ws` | fleet-platform protocol; see `fleet-platform/docs/INTEGRATION.md` |
 | fleet-bridge → Kafka | Kafka topics `robot-update`, `robot-telemetry`, `robot-ops` | Message shapes in [apps/fleet-bridge/README.md](../apps/fleet-bridge/README.md) |
@@ -75,6 +79,8 @@ fleet-platform SDK and retire the hub (Linear DSC-28).
 | `orders` | web, authoritative | `userId`, `vendorId`, `status`, `dropOffLocation`, `robotId` |
 | `orderItems` | web, authoritative | Line items per order: name, quantity, price |
 | `robots` | authoritative (`pkg/db.go`) | Robot records |
+| `edge_weights` | ingest (writes), routing (polls) | Current travel time, or blocked, per campus graph edge |
+| `edge_weight_observations` | ingest | Every edge weight report, as submitted and as normalized |
 
 `orders.status` is a free-form string, not an enum. The client sends `pending`, and the
 tracking page knows `pending`, `preparing`, `ready`, `in_transit`, `delivered` and

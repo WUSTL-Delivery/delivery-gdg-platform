@@ -93,6 +93,30 @@ services:
       - "8082:8080/tcp"  # TCP relay (8080 on host is the authoritative ws)
       - "8081:8081/udp"  # UDP relay
 
+  # Edge weight ingestion (apps/authoritative/cmd/ingest): takes travel-time
+  # reports for campus path edges and writes them to Supabase for the routing
+  # service. Off by default; start it with
+  #   docker compose --profile ingest up --build ingest
+  # Needs INGEST_API_TOKEN in deployments/.env and supabase/migrations applied.
+  # See docs/EDGE_WEIGHTS.md.
+  ingest:
+    profiles: ["ingest"]
+    build:
+      context: ../apps/authoritative
+      dockerfile: Dockerfile.ingest
+    image: delivery-ingest:latest
+    container_name: ingest
+    restart: unless-stopped
+    ports:
+      - "8095:8095"
+    environment:
+      SUPABASE_URL: ${SUPABASE_URL:?set SUPABASE_URL in deployments/.env}
+      SUPABASE_SECRET_KEY: ${SUPABASE_SECRET_KEY:?set SUPABASE_SECRET_KEY in deployments/.env}
+      # Not :? on purpose: the deploy workflow's .env doesn't have it yet, and a
+      # missing variable would fail every compose command. The service itself
+      # refuses to start without it.
+      INGEST_API_TOKEN: ${INGEST_API_TOKEN:-}
+
   # ── Fleet platform (robot connectivity, presence, intervention queue) ──────
   # fleet-server is consumed as a PREBUILT IMAGE from the fleet-platform repo
   # (image coupling): the tag below is the club's pin. Bump it deliberately in a
