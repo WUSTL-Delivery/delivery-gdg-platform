@@ -2,11 +2,14 @@ package main
 
 // Entry point for author server
 import (
+	"context"
 	"log"
 	"net"
+	"net/http"
 	"os"
 
 	"github.com/WUSTL-Delivery/delivery-gdg-platform/main/apps/authoritative/internal/matcher"
+	"github.com/WUSTL-Delivery/delivery-gdg-platform/main/apps/authoritative/internal/routing"
 	"github.com/WUSTL-Delivery/delivery-gdg-platform/main/apps/authoritative/internal/wsockets/robotmanager"
 	db "github.com/WUSTL-Delivery/delivery-gdg-platform/main/apps/authoritative/pkg"
 	"github.com/joho/godotenv"
@@ -134,6 +137,14 @@ func main() {
 	database := db.New()
 	orm := matcher.CreateOrderRobotMatcher()
 	match := orm.StartORM()
+
+	// Routing shares the robot manager's HTTP server on :8080, so register it first.
+	if _, err := routing.StartService(context.Background(), http.DefaultServeMux, routing.ServiceConfig{
+		GraphPath: os.Getenv("CAMPUS_GRAPH_PATH"), // unset: use the graph built into the binary
+		Traffic:   routing.TestTraffic,
+	}); err != nil {
+		log.Fatalf("failed to start routing: %v", err)
+	}
 
 	log.Println("starting robot manager...")
 	go robotmanager.StartRobotManager(orm, match)

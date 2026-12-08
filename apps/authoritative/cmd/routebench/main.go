@@ -30,6 +30,10 @@ func main() {
 	if err != nil {
 		log.Fatalf("load graph: %v", err)
 	}
+	r, err := routing.NewRouter(g)
+	if err != nil {
+		log.Fatalf("router: %v", err)
+	}
 
 	var sources, dests []int32
 	for v, t := range g.NodeType {
@@ -62,7 +66,7 @@ func main() {
 	}
 
 	for _, p := range pairs[:*warmup] {
-		if _, err := g.AStar(p.src, p.dst); err != nil {
+		if _, err := r.Route(p.src, p.dst); err != nil {
 			log.Fatalf("warmup %d -> %d: %v", p.src, p.dst, err)
 		}
 	}
@@ -73,7 +77,7 @@ func main() {
 	start := time.Now()
 	for i, p := range pairs[*warmup:] {
 		t0 := time.Now()
-		res, err := g.AStar(p.src, p.dst)
+		res, err := r.Route(p.src, p.dst)
 		durs[i] = time.Since(t0)
 		if err != nil {
 			log.Fatalf("query %d -> %d: %v", p.src, p.dst, err)
