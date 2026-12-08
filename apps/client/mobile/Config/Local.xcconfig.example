@@ -1,0 +1,9 @@
+// Only needed to run on a real iPhone. Copy this file to Local.xcconfig (git ignores it) and fill it in.
+
+// Your Team ID: Xcode → Settings → Accounts → your Apple ID → Personal Team.
+// Also shown in the target's Signing & Capabilities tab once you pick the team there.
+DEVELOPMENT_TEAM = ABCDE12345
+
+// Makes the app's bundle ID yours, e.g. edu.wustl.bearcarts.jsmith. Apple lets only one team use
+// each bundle ID, so two people can't both sign edu.wustl.bearcarts.dev.
+BUNDLE_ID_SUFFIX = .yourname

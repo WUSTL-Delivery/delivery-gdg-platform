@@ -1,0 +1,9 @@
+// Shared build settings for every BearCarts target.
+
+// Bundle IDs are edu.wustl.bearcarts<suffix>. The Simulator doesn't care, but on a real iPhone each
+// Apple team needs its own ID, so set your own suffix in Local.xcconfig.
+BUNDLE_ID_SUFFIX = .dev
+
+// Personal settings (signing team, bundle ID suffix) go in Local.xcconfig next to this file.
+// Git ignores it, and the build works without it.
+#include? "Local.xcconfig"

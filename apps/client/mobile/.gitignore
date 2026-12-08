@@ -1,0 +1,17 @@
+# iOS app. The repo root ignores build/ and .DS_Store already.
+
+# Per-person Xcode state: window layout, breakpoints, personal schemes.
+xcuserdata/
+*.xcuserstate
+# Each developer's signing team. Copy Config/Local.xcconfig.example to make it.
+Config/Local.xcconfig
+# Xcode build products and test results.
+DerivedData/
+*.xcresult
+# Swift Package Manager caches (Package.resolved is still committed).
+.swiftpm/
+.build/
+# Signing and OAuth files.
+*.p12
+*.mobileprovision
+GoogleService-Info.plist
