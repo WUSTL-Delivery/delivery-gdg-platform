@@ -13,50 +13,55 @@ import (
 )
 
 const (
-	NodePath int8 = 0
+	NodePath      int8 = 0
 	NodeCrosswalk int8 = 1
-	NodePickup int8 = 2
-	NodeDropoff int8 = 3
+	NodePickup    int8 = 2
+	NodeDropoff   int8 = 3
 )
 
 type Location struct {
-	Node int32
-	Pickup bool
+	Node    int32
+	Pickup  bool
 	Dropoff bool
-	Name string
+	Name    string
 }
 
+// Building is a named group of entrance nodes, tagged in the graph editor.
+type Building struct {
+	Name      string
+	Entrances []int32
+}
+
+// Graph is the campus layout. It never changes after Load; edge weights live in a
+// Snapshot, so routing can swap weights without touching the Graph.
 type Graph struct {
 	X, Y          []float64 // pixel coords in the source drawing (y points down)
 	NodeType      []int8
 	Edges         [][2]int32 // undirected, Edges[e] = {u, v}
-	Weights       []float64  // one weight per undirected edge; update here
+	FileWeights   []float64  // weights stored in the .npz; NewRouter starts from these. Read-only.
 	EdgeLengthPx  []float64
 	EdgeCrosswalk []bool
 	PickupNodes   []int32
 	// CSR adjacency: neighbors of u are Indices[Indptr[u]:Indptr[u+1]],
 	// and EdgeID gives the index into Edges/Weights for each of those.
-	Indptr  []int64
-	Indices []int32
-	EdgeID  []int32
-	scale float64 // scale factor for heuristic (pixels -> meters)
+	Indptr      []int64
+	Indices     []int32
+	EdgeID      []int32
+	MetersPerPx float64    // from meters_per_px; 0 if the file has none
+	Buildings   []Building // from the editor's building entrance tags; empty if none
 }
 
 func (g *Graph) NumNodes() int { return len(g.X) }
 
-// SetWeight updates an undirected edge
-func (g *Graph) SetWeight(edge int, w float64) error { 
-	if w < 0 || math.IsNaN(w) {
-		return fmt.Errorf("campusgraph: edge %d has invalid weight %v", edge, w)
-	}
-	g.Weights[edge] = w
-	u, v := g.Edges[edge][0], g.Edges[edge][1]
-	if l := math.Hypot(g.X[u]-g.X[v], g.Y[u]-g.Y[v]); l > 0 {
-		if r := w / l; r < g.scale {
-			g.scale = r
+// Building finds a building by name, ignoring case and surrounding spaces.
+func (g *Graph) Building(name string) (Building, bool) {
+	name = strings.TrimSpace(name)
+	for _, b := range g.Buildings {
+		if strings.EqualFold(strings.TrimSpace(b.Name), name) {
+			return b, true
 		}
 	}
-	return nil
+	return Building{}, false
 }
 
 type npyArray struct {
@@ -143,21 +148,26 @@ func (a *npyArray) ints() ([]int64, error) {
 	return out, nil
 }
 
-func (g *Graph) RecomputeScale() error {
-	s, err := g.MinCostPerPixel()
-	if err != nil {
-		return err
-	}
-	g.scale = s
-	return nil
-}
-
+// Load reads a campus graph .npz from disk.
 func Load(path string) (*Graph, error) {
 	zr, err := zip.OpenReader(path)
 	if err != nil {
 		return nil, err
 	}
 	defer zr.Close()
+	return load(&zr.Reader)
+}
+
+// LoadBytes reads a campus graph .npz held in memory.
+func LoadBytes(b []byte) (*Graph, error) {
+	zr, err := zip.NewReader(bytes.NewReader(b), int64(len(b)))
+	if err != nil {
+		return nil, err
+	}
+	return load(zr)
+}
+
+func load(zr *zip.Reader) (*Graph, error) {
 	arrs := map[string]*npyArray{}
 	for _, f := range zr.File {
 		rc, err := f.Open()
@@ -222,7 +232,7 @@ func Load(path string) (*Graph, error) {
 	for i := range g.Edges {
 		g.Edges[i] = [2]int32{int32(e[2*i]), int32(e[2*i+1])}
 	}
-	if g.Weights, err = floats("weights"); err != nil {
+	if g.FileWeights, err = floats("weights"); err != nil {
 		return nil, err
 	}
 	if g.EdgeLengthPx, err = floats("edge_length_px"); err != nil {
@@ -258,8 +268,66 @@ func Load(path string) (*Graph, error) {
 	for i := range ind {
 		g.Indices[i], g.EdgeID[i] = int32(ind[i]), int32(eid[i])
 	}
-	if g.scale, err = g.MinCostPerPixel(); err != nil {
+	if a, ok := arrs["meters_per_px"]; ok { // optional: set by the editor's map scale
+		v, err := a.float64s()
+		if err != nil {
+			return nil, fmt.Errorf("meters_per_px: %w", err)
+		}
+		if len(v) == 1 {
+			g.MetersPerPx = v[0]
+		}
+	}
+	if g.Buildings, err = loadBuildings(arrs, n); err != nil {
 		return nil, err
 	}
 	return g, nil
+}
+
+// loadBuildings reads the editor's optional building tables: names packed as UTF-8 with
+// offsets, plus parallel entrance_node / entrance_building arrays.
+func loadBuildings(arrs map[string]*npyArray, numNodes int) ([]Building, error) {
+	offA, okO := arrs["building_name_offsets"]
+	utfA, okU := arrs["building_name_utf8"]
+	if !okO || !okU {
+		return nil, nil
+	}
+	off, err := offA.ints()
+	if err != nil {
+		return nil, fmt.Errorf("building_name_offsets: %w", err)
+	}
+	if utfA.descr != "|u1" || len(utfA.data) < utfA.count() {
+		return nil, fmt.Errorf("building_name_utf8: want |u1 bytes, got %s", utfA.descr)
+	}
+	utf := utfA.data[:utfA.count()]
+	var bl []Building
+	for i := 0; i+1 < len(off); i++ {
+		if off[i] < 0 || off[i] > off[i+1] || off[i+1] > int64(len(utf)) {
+			return nil, fmt.Errorf("building %d: name offsets %d..%d out of range", i, off[i], off[i+1])
+		}
+		bl = append(bl, Building{Name: string(utf[off[i]:off[i+1]])})
+	}
+	nodeA, okN := arrs["entrance_node"]
+	bldgA, okB := arrs["entrance_building"]
+	if !okN || !okB {
+		return bl, nil
+	}
+	nodes, err := nodeA.ints()
+	if err != nil {
+		return nil, fmt.Errorf("entrance_node: %w", err)
+	}
+	owners, err := bldgA.ints()
+	if err != nil {
+		return nil, fmt.Errorf("entrance_building: %w", err)
+	}
+	if len(nodes) != len(owners) {
+		return nil, fmt.Errorf("entrance_node has %d entries but entrance_building has %d", len(nodes), len(owners))
+	}
+	for i, nd := range nodes {
+		b := owners[i]
+		if nd < 0 || nd >= int64(numNodes) || b < 0 || b >= int64(len(bl)) {
+			return nil, fmt.Errorf("entrance %d: node %d of building %d does not exist", i, nd, b)
+		}
+		bl[b].Entrances = append(bl[b].Entrances, int32(nd))
+	}
+	return bl, nil
 }
